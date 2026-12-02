@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Varolan Cihazlar</title>
+    </h:head>
+
+    <h:body>
+        <h:messages globalOnly="true" showDetail="true" />
+        <h1>Cihaz Listesi:</h1>
+        <h:form id="listForm" >
+            <h:dataTable id="cihazTablo" value="#{cihazBean.cihazlar}" var="c">
+                <h:column><f:facet name="header">Seri No</f:facet> #{c.seriNo} </h:column>
+                <h:column><f:facet name="header">Tip</f:facet> #{c.tip} </h:column>
+                <h:column><f:facet name="header">Marka</f:facet> #{c.marka} </h:column>
+                <h:column><f:facet name="header">Model</f:facet> #{c.model} </h:column>
+                <h:column><f:facet name="header">Durum</f:facet> #{c.durum.etiket} </h:column>
+                <h:column>
+                    <f:facet name="header">İşlem</f:facet>
+                    <h:commandButton value="Sil" action="#{cihazBean.sil(c.id, c.seriNo)}" />
+                    <h:commandButton value="Aktif Et" action="#{cihazBean.aktifEt(c.id, c.seriNo)}" />
+                    <h:commandButton value="Düzenle" action="#{cihazBean.duzenlemeyeBasla(c.id, c.seriNo)}" />
+                </h:column>
+            </h:dataTable>
+        </h:form>
+        <h:form id="cihazForm" >
+            <h:panelGrid columns="3" >
+                <h:outputLabel for="seriNo" value="Seri No"/>
+                <h:inputText id="seriNo" value="#{cihazBean.yeniForm.seriNo}"/>
+                <h:message for="seriNo" />
+                <h:outputLabel for="tip" value="Tip"/>
+                <h:inputText id="tip" value="#{cihazBean.yeniForm.tip}"/>
+                <h:message for="sertipiNo" />
+                <h:outputLabel for="marka" value="Marka"/>
+                <h:inputText id="marka" value="#{cihazBean.yeniForm.marka}"/>
+                <h:message for="marka" />
+                <h:outputLabel for="model" value="Model"/>
+                <h:inputText id="model" value="#{cihazBean.yeniForm.model}"/>
+                <h:message for="model" />
+                <h:commandButton value="Kaydet" action="#{cihazBean.kaydet}" />
+            </h:panelGrid>
+        </h:form>
+        <h:form id="duzenleForm" rendered="#{cihazBean.duzenlenenForm != null}" >
+            <h:panelGrid columns="3" >
+                <h:outputLabel for="seriNo" value="Seri No"/>
+                <h:inputText id="seriNo" value="#{cihazBean.duzenlenenForm.seriNo}"/>
+                <h:message for="seriNo" />
+                <h:outputLabel for="tip" value="Tip"/>
+                <h:inputText id="tip" value="#{cihazBean.duzenlenenForm.tip}"/>
+                <h:message for="tip" />
+                <h:outputLabel for="marka" value="Marka"/>
+                <h:inputText id="marka" value="#{cihazBean.duzenlenenForm.marka}"/>
+                <h:message for="marka" />
+                <h:outputLabel for="model" value="Model"/>
+                <h:inputText id="model" value="#{cihazBean.duzenlenenForm.model}"/>
+                <h:message for="model" />
+                <h:commandButton value="Güncelle" action="#{cihazBean.guncelle}" />
+                <h:commandButton value="İptal" action="#{cihazBean.iptal}" immediate="true" />
+            </h:panelGrid>
+        </h:form>
+    </h:body>
+
+</html>
