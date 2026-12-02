@@ -1,0 +1,23 @@
+# Maven çıktısı — türetilmiş, pom.xml + kaynak koddan yeniden üretilir
+target/
+
+# IDE / editör
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+nbproject/
+*.swp
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Log ve geçici dosyalar
+*.log
+*.tmp
+*.bak
